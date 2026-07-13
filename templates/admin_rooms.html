@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Manage Rooms{% endblock %}
+{% block content %}
+<h2>Manage Room Status &amp; Pricing</h2>
+<table>
+  <tr><th>Hotel</th><th>Room Type</th><th>Price/Night</th><th>Status</th><th>Update</th></tr>
+  {% for room in rooms %}
+  <tr>
+    <td>{{ room['hotel_name'] }}</td>
+    <td>{{ room['room_type'] }}</td>
+    <td>NPR {{ "%.0f"|format(room['price_per_night']) }}</td>
+    <td><span class="status status-{{ room['status'] }}">{{ room['status'] }}</span></td>
+    <td>
+      <form class="inline" method="POST" action="{{ url_for('admin_update_room', room_id=room['id']) }}"
+            style="display:flex;gap:6px;align-items:center;">
+        <select name="status" style="width:130px;">
+          <option value="available" {% if room['status']=='available' %}selected{% endif %}>available</option>
+          <option value="occupied" {% if room['status']=='occupied' %}selected{% endif %}>occupied</option>
+          <option value="maintenance" {% if room['status']=='maintenance' %}selected{% endif %}>maintenance</option>
+        </select>
+        <input type="number" step="1" name="price_per_night" value="{{ room['price_per_night']|int }}" style="width:110px;">
+        <button class="btn btn-sm" type="submit">Save</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

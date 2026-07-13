@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Booking Confirmed{% endblock %}
+{% block content %}
+<div class="card" style="max-width:520px;margin:0 auto;text-align:center;">
+  <h2 style="color:#2e7d32;">Booking Confirmed!</h2>
+  <p><strong>{{ res['hotel_name'] }}</strong> &mdash; {{ res['room_type'] }}</p>
+  <p class="muted">{{ res['check_in'] }} to {{ res['check_out'] }}</p>
+  <p class="price">Total Paid: NPR {{ "%.0f"|format(res['total_price']) }}</p>
+  <p>Payment method: {{ res['method'] }}</p>
+  <p>Receipt code: <code>{{ res['receipt_code'] }}</code></p>
+  <a class="btn" href="{{ url_for('my_bookings') }}">View My Bookings</a>
+</div>
+{% endblock %}

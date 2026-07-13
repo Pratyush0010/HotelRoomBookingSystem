@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Search Rooms{% endblock %}
+{% block content %}
+<h2>Search Hotel Rooms</h2>
+<div class="card">
+  <form method="GET" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:end;">
+    <div>
+      <label>City / Destination</label>
+      <input list="cities" name="city" value="{{ city }}" placeholder="e.g. Pokhara">
+      <datalist id="cities">
+        {% for c in cities %}<option value="{{ c }}">{% endfor %}
+      </datalist>
+    </div>
+    <div>
+      <label>Max Price / Night (NPR)</label>
+      <input type="number" name="max_price" value="{{ max_price }}" placeholder="e.g. 5000">
+    </div>
+    <div>
+      <label>Amenity</label>
+      <input type="text" name="amenity" value="{{ amenity }}" placeholder="e.g. WiFi">
+    </div>
+    <div>
+      <button class="btn" type="submit" style="width:100%;">Search</button>
+    </div>
+  </form>
+</div>
+
+<h3>{{ rooms|length }} room(s) available</h3>
+<div class="grid">
+  {% for room in rooms %}
+  <div class="card">
+    <h3 style="margin-top:0;">{{ room['room_type'] }}</h3>
+    <p class="muted">{{ room['hotel_name'] }} &mdash; {{ room['city'] }}</p>
+    <p>{{ room['amenities'] }}</p>
+    <p>Sleeps {{ room['capacity'] }}</p>
+    <p class="price">NPR {{ "%.0f"|format(room['price_per_night']) }} / night</p>
+    <span class="status status-{{ room['status'] }}">{{ room['status'] }}</span>
+    <div style="margin-top:12px;">
+      <a class="btn btn-accent btn-sm" href="{{ url_for('book_room', room_id=room['id']) }}">Book Now</a>
+    </div>
+  </div>
+  {% else %}
+  <p class="muted">No rooms matched your search. Try broadening your filters.</p>
+  {% endfor %}
+</div>
+{% endblock %}

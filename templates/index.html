@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Home | Smart Hotel Room Booking{% endblock %}
+{% block content %}
+<div class="card" style="text-align:center; background: linear-gradient(135deg,#1e5f74,#164a5a); color:white;">
+  <h1 style="color:white; margin-top:4px;">Book hotel rooms across Nepal in real time</h1>
+  <p style="max-width:640px;margin:8px auto 18px;">See live availability, compare prices and amenities,
+    and pay instantly with eSewa, Khalti, or your card &mdash; no more phone calls or guesswork.</p>
+  <a class="btn btn-accent" href="{{ url_for('search') }}">Search Available Rooms</a>
+</div>
+
+<h2>Featured Hotels</h2>
+<div class="grid">
+  {% for hotel in hotels %}
+  <div class="card">
+    <h3 style="margin-top:0;">{{ hotel['name'] }}</h3>
+    <p class="muted">{{ hotel['city'] }}</p>
+    <p>{{ hotel['description'] }}</p>
+    <a class="btn btn-outline btn-sm" href="{{ url_for('hotel_detail', hotel_id=hotel['id']) }}">View Rooms</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

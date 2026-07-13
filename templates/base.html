@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Smart Hotel Room Booking{% endblock %}</title>
+<style>
+  :root {
+    --primary: #1e5f74;
+    --accent: #f2a154;
+    --bg: #f6f8f9;
+    --card: #ffffff;
+    --text: #223;
+    --muted: #667;
+    --success: #2e7d32;
+    --danger: #c62828;
+    --warning: #b8860b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--bg); color: var(--text);
+  }
+  nav {
+    background: var(--primary); color: white; padding: 14px 28px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  }
+  nav .brand { font-size: 1.25rem; font-weight: 700; text-decoration: none; color: white; }
+  nav .brand span { color: var(--accent); }
+  nav .links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  nav a { color: white; text-decoration: none; font-size: 0.95rem; }
+  nav a:hover { color: var(--accent); }
+  .badge { background: var(--accent); color: #222; border-radius: 50%; padding: 1px 7px; font-size: 0.75rem; margin-left: 4px; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
+  .flash { padding: 12px 16px; border-radius: 6px; margin-bottom: 14px; font-size: 0.95rem; }
+  .flash-success { background: #e6f4ea; color: var(--success); border: 1px solid #b6dfc0; }
+  .flash-danger { background: #fdecea; color: var(--danger); border: 1px solid #f3c2c2; }
+  .flash-warning { background: #fff8e1; color: var(--warning); border: 1px solid #f0dca0; }
+  .flash-info { background: #e8f0fe; color: var(--primary); border: 1px solid #c3d7f0; }
+  .card { background: var(--card); border-radius: 10px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); margin-bottom: 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+  h1, h2, h3 { color: var(--primary); }
+  .btn {
+    display: inline-block; background: var(--primary); color: white; border: none;
+    padding: 10px 18px; border-radius: 6px; cursor: pointer; text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .btn:hover { background: #164a5a; }
+  .btn-accent { background: var(--accent); color: #222; }
+  .btn-accent:hover { background: #e08c33; }
+  .btn-danger { background: var(--danger); }
+  .btn-sm { padding: 6px 12px; font-size: 0.85rem; }
+  .btn-outline { background: white; border: 1px solid var(--primary); color: var(--primary); }
+  form.inline { display: inline; }
+  label { display: block; margin: 10px 0 4px; font-weight: 600; font-size: 0.9rem; color: var(--muted); }
+  input, select, textarea {
+    width: 100%; padding: 9px 10px; border-radius: 6px; border: 1px solid #ccd3d8; font-size: 0.95rem;
+  }
+  table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+  th { background: #eef3f5; color: var(--primary); }
+  .price { color: var(--primary); font-weight: 700; }
+  .status { padding: 3px 9px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; text-transform: capitalize; }
+  .status-available, .status-confirmed { background: #e6f4ea; color: var(--success); }
+  .status-occupied, .status-pending { background: #fff8e1; color: var(--warning); }
+  .status-maintenance, .status-cancelled { background: #fdecea; color: var(--danger); }
+  .muted { color: var(--muted); font-size: 0.88rem; }
+  .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 14px; }
+  .stat { background: white; border-radius: 10px; padding: 16px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .stat .num { font-size: 1.6rem; font-weight: 700; color: var(--primary); }
+  footer { text-align: center; padding: 24px; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="{{ url_for('index') }}">Smart<span>Hotel</span>NP</a>
+  <div class="links">
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('search') }}">Search Rooms</a>
+    {% if current_user %}
+      {% if current_user['role'] == 'admin' %}
+        <a href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a>
+        <a href="{{ url_for('admin_rooms') }}">Rooms</a>
+        <a href="{{ url_for('admin_reservations') }}">Reservations</a>
+        <a href="{{ url_for('admin_users') }}">Users</a>
+      {% else %}
+        <a href="{{ url_for('my_bookings') }}">My Bookings</a>
+        <a href="{{ url_for('notifications') }}">Notifications
+          {% if unread_count > 0 %}<span class="badge">{{ unread_count }}</span>{% endif %}
+        </a>
+      {% endif %}
+      <a href="{{ url_for('logout') }}">Logout ({{ current_user['name'] }})</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('register') }}">Register</a>
+    {% endif %}
+  </div>
+</nav>
+<div class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</div>
+<footer>Smart Hotel Room Booking System &mdash; Software Lab Project (Pratyush Poudel, ACE080BCT051)</footer>
+</body>
+</html>

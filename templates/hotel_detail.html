@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ hotel['name'] }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 style="margin-top:0;">{{ hotel['name'] }}</h2>
+  <p class="muted">{{ hotel['city'] }}</p>
+  <p>{{ hotel['description'] }}</p>
+</div>
+<h3>Rooms</h3>
+<div class="grid">
+  {% for room in rooms %}
+  <div class="card">
+    <h3 style="margin-top:0;">{{ room['room_type'] }}</h3>
+    <p>{{ room['amenities'] }}</p>
+    <p>Sleeps {{ room['capacity'] }}</p>
+    <p class="price">NPR {{ "%.0f"|format(room['price_per_night']) }} / night</p>
+    <span class="status status-{{ room['status'] }}">{{ room['status'] }}</span>
+    <div style="margin-top:12px;">
+      {% if room['status'] == 'available' %}
+      <a class="btn btn-accent btn-sm" href="{{ url_for('book_room', room_id=room['id']) }}">Book Now</a>
+      {% else %}
+      <span class="muted">Not bookable right now</span>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

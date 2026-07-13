@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Book {{ room['room_type'] }}{% endblock %}
+{% block content %}
+<div class="card" style="max-width:520px;margin:0 auto;">
+  <h2>{{ room['room_type'] }}</h2>
+  <p class="muted">{{ room['hotel_name'] }}</p>
+  <p>{{ room['amenities'] }}</p>
+  <p class="price">NPR {{ "%.0f"|format(room['price_per_night']) }} / night</p>
+
+  <form method="POST">
+    <label>Check-in Date</label>
+    <input type="date" name="check_in" required>
+    <label>Check-out Date</label>
+    <input type="date" name="check_out" required>
+    <button class="btn btn-accent" style="margin-top:16px;width:100%;" type="submit">Continue to Payment</button>
+  </form>
+</div>
+{% endblock %}

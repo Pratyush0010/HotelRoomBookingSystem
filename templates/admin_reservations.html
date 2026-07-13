@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Manage Reservations{% endblock %}
+{% block content %}
+<h2>Handle Reservations</h2>
+<table>
+  <tr>
+    <th>Guest</th><th>Hotel</th><th>Room</th><th>Dates</th>
+    <th>Total (NPR)</th><th>Status</th><th>Action</th>
+  </tr>
+  {% for r in reservations %}
+  <tr>
+    <td>{{ r['user_name'] }}<br><span class="muted">{{ r['user_email'] }}</span></td>
+    <td>{{ r['hotel_name'] }}</td>
+    <td>{{ r['room_type'] }}</td>
+    <td>{{ r['check_in'] }} &rarr; {{ r['check_out'] }}</td>
+    <td>{{ "%.0f"|format(r['total_price']) }}</td>
+    <td><span class="status status-{{ r['status'] }}">{{ r['status'] }}</span></td>
+    <td style="display:flex;gap:6px;">
+      {% if r['status'] == 'pending' %}
+      <form method="POST" action="{{ url_for('admin_reservation_action', reservation_id=r['id'], action='confirm') }}">
+        <button class="btn btn-sm" type="submit">Confirm</button>
+      </form>
+      {% endif %}
+      {% if r['status'] != 'cancelled' %}
+      <form method="POST" action="{{ url_for('admin_reservation_action', reservation_id=r['id'], action='cancel') }}">
+        <button class="btn btn-danger btn-sm" type="submit" onclick="return confirm('Cancel this reservation?');">Cancel</button>
+      </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7" class="muted">No reservations yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

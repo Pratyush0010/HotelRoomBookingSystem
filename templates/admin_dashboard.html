@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<div class="stat-row">
+  <div class="stat"><div class="num">NPR {{ "%.0f"|format(total_revenue) }}</div><div class="muted">Total Revenue</div></div>
+  <div class="stat"><div class="num">{{ total_bookings }}</div><div class="muted">Total Bookings</div></div>
+  <div class="stat"><div class="num">{{ confirmed }}</div><div class="muted">Confirmed Bookings</div></div>
+  <div class="stat"><div class="num">{{ occupied }}/{{ total_rooms }}</div><div class="muted">Rooms Occupied</div></div>
+  <div class="stat"><div class="num">{{ total_users }}</div><div class="muted">Registered Tourists</div></div>
+</div>
+
+<h3 style="margin-top:24px;">Revenue by Hotel</h3>
+<table>
+  <tr><th>Hotel</th><th>Confirmed Bookings</th><th>Revenue (NPR)</th></tr>
+  {% for h in by_hotel %}
+  <tr>
+    <td>{{ h['name'] }}</td>
+    <td>{{ h['bookings'] }}</td>
+    <td>{{ "%.0f"|format(h['revenue']) }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

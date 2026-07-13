@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<h2>Notifications</h2>
+{% for n in items %}
+<div class="card" style="border-left:4px solid
+  {% if n['type']=='success' %}#2e7d32{% elif n['type']=='warning' %}#b8860b{% elif n['type']=='danger' %}#c62828{% else %}#1e5f74{% endif %};">
+  <p style="margin:0;">{{ n['message'] }}</p>
+  <p class="muted" style="margin:4px 0 0;">{{ n['created_at'][:19].replace('T',' ') }}</p>
+</div>
+{% else %}
+<p class="muted">No notifications yet.</p>
+{% endfor %}
+{% endblock %}

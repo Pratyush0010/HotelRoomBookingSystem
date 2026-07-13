@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Manage Users{% endblock %}
+{% block content %}
+<h2>Manage User Accounts</h2>
+<table>
+  <tr><th>Name</th><th>Email</th><th>ID Document</th><th>Joined</th><th>Status</th><th>Action</th></tr>
+  {% for u in users %}
+  <tr>
+    <td>{{ u['name'] }}</td>
+    <td>{{ u['email'] }}</td>
+    <td>{{ u['id_document'] }}</td>
+    <td>{{ u['created_at'][:10] }}</td>
+    <td>
+      {% if u['is_active'] %}
+      <span class="status status-available">active</span>
+      {% else %}
+      <span class="status status-cancelled">disabled</span>
+      {% endif %}
+    </td>
+    <td>
+      <form method="POST" action="{{ url_for('admin_toggle_user', user_id=u['id']) }}">
+        <button class="btn btn-sm {% if u['is_active'] %}btn-danger{% endif %}" type="submit">
+          {% if u['is_active'] %}Disable{% else %}Enable{% endif %}
+        </button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
